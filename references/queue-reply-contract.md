@@ -21,11 +21,11 @@
 - `schemaVersion`：协议版本。
 - `businessDate` / `timeZone`：北京时间业务日期和时区。
 - `businessHours`：官方营业时间边界；它不是到店建议，也不代表线上取号已经开放。
-- `specialDay`：立冬、冬至等特殊日期；普通日为 `null`。
+- `specialDay`：特殊日期对象；普通日为 `null`。非 null 时包含 `code`（`lidong` / `dongzhi` / `special`）、`name`（如 `冬至`）、`businessDate`、`eventName`、`policyCompleteness`。
 - `status`：`fresh`、`stale`、`not_started`、`collecting`、`closed` 等排队/采集状态。
 - 只有 `当前排队状态.门店[].数据是否新鲜 === true` 时，才把等待桌数说成当前事实；其他状态不能显示成 `0` 或沿用旧快照。
 
-这些字段由 REST/MCP 服务端返回，Skill 不自行推算特殊日期、营业时间或采集状态。
+这些字段由 REST/MCP 服务端返回，Skill 不自行推算特殊日期、营业时间或采集状态。REST 和 MCP 的 `specialDay` 现在同构：`code` / `name` 是新增字段，原有 `businessDate` / `eventName` / `policyCompleteness` 继续保留。
 
 
 | 工具 | 含义 |

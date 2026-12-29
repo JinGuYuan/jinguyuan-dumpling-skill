@@ -2,7 +2,7 @@
   "name": "jinguyuan-dumpling-skill",
   "display_name": "金谷园饺子馆 Skill",
   "description": "查询金谷园饺子馆信息、排队状态、推荐菜、外卖和生饺子打包说明。公开查询由随包 Node.js CLI 调用金谷园官方 REST API 完成；真实在线取号、本人排队进度、取消排队需用户美团扫码授权和本轮明确确认。",
-  "version": "3.2.1",
+  "version": "3.2.2",
   "author": "金谷园饺子馆",
   "license": "MIT",
   "repository": "https://github.com/JinGuYuan/jinguyuan-dumpling-skill",

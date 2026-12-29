@@ -6254,9 +6254,9 @@ var require_jgy = __commonJS({
       switch (command) {
         case "call": {
           const capability = args._[0];
-          if (!capability) return emit(err("invalid_command", "\u7F3A\u5C11\u80FD\u529B\u540D\u79F0\u3002"));
+          if (!capability) return err("invalid_command", "\u7F3A\u5C11\u80FD\u529B\u540D\u79F0\u3002");
           const safeCapability = normalizePublicCapability(capability);
-          if (!safeCapability) return emit(err("unsupported_capability", "\u8BE5\u516C\u5F00\u80FD\u529B\u4E0D\u5728 Skill \u5141\u8BB8\u6E05\u5355\u4E2D\u3002"));
+          if (!safeCapability) return err("unsupported_capability", "\u8BE5\u516C\u5F00\u80FD\u529B\u4E0D\u5728 Skill \u5141\u8BB8\u6E05\u5355\u4E2D\u3002");
           const api = createApiClient();
           let data;
           if (args.args) {
@@ -6264,20 +6264,23 @@ var require_jgy = __commonJS({
             try {
               parsed = JSON.parse(String(args.args));
             } catch {
-              return emit(err("invalid_command", "--args \u5FC5\u987B\u662F\u5408\u6CD5 JSON\u3002"));
+              return err("invalid_command", "--args \u5FC5\u987B\u662F\u5408\u6CD5 JSON\u3002");
             }
             data = await api.postCapability(safeCapability, parsed);
           } else {
             data = await api.getCapability(safeCapability);
           }
-          return emit(ok({ data }));
+          return ok({ data });
         }
         default:
-          return emit(err("invalid_command", "\u672A\u77E5\u547D\u4EE4\u3002\u53EF\u7528\uFF1Acall"));
+          return err("invalid_command", "\u672A\u77E5\u547D\u4EE4\u3002\u53EF\u7528\uFF1Acall");
       }
     }
     function runCli() {
-      return main().catch((e) => {
+      return main().then((result) => {
+        emit(result);
+        if (!result.ok) process.exitCode = 1;
+      }).catch(() => {
         emit(err("unexpected_error", "\u6267\u884C\u5931\u8D25\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002"));
         process.exitCode = 1;
       });

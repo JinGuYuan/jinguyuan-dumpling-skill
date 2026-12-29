@@ -87,6 +87,10 @@ Agent 会自动克隆仓库并安装到对应的 Skill 目录。
 
 版本号见顶部徽章，以 [`skill.json`](./skill.json) 为准。
 
+## 贡献者
+
+感谢所有帮助改进这个 Skill 的人，名单见 [CONTRIBUTORS.md](./CONTRIBUTORS.md)。
+
 ## License
 
 [MIT](LICENSE)
